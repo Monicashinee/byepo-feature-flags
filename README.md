@@ -36,9 +36,23 @@ byepo-feature-flags/
 
 ```bash
 cd backend
-cp .env.example .env      # edit MONGO_URI, JWT_SECRET, superadmin creds if you want
 npm install
-npm run dev                # or: npm start
+```
+Copy `.env.example` to `.env` and update the required environment variables.
+
+- **Linux/macOS**
+  ```bash
+  cp .env.example .env
+  ```
+
+- **Windows Command Prompt**
+  ```cmd
+  copy .env.example .env
+  ```
+Then start the server:
+
+```bash
+npm run dev
 ```
 
 Requires a MongoDB instance. Easiest options:
@@ -52,9 +66,77 @@ The API runs on `http://localhost:5000` by default.
 Each is a separate Vite app — run them in three terminals:
 
 ```bash
-cd frontend/super-admin-app && cp .env.example .env && npm install && npm run dev   # :5173
-cd frontend/admin-app        && cp .env.example .env && npm install && npm run dev   # :5174
-cd frontend/user-app         && cp .env.example .env && npm install && npm run dev   # :5175
+cd frontend/super-admin-app # :5173
+
+npm install
+```
+Copy `.env.example` to `.env` and update the required environment variables.
+
+**Linux/macOS**
+
+```bash
+cp .env.example .env
+```
+
+**Windows Command Prompt**
+
+```cmd
+copy .env.example .env
+```
+
+Start the application:
+
+```bash
+npm run dev
+
+```bash
+cd frontend/admin-app #: 5174
+
+npm install
+```
+
+Copy `.env.example` to `.env` and update the required environment variables.
+
+**Linux/macOS**
+
+```bash
+cp .env.example .env
+```
+
+**Windows Command Prompt**
+
+```cmd
+copy .env.example .env
+```
+
+Start the application:
+
+```bash
+npm run dev
+```
+
+```bash
+cd frontend/user-app #:5175
+
+npm install
+```
+Copy `.env.example` to `.env` and update the required environment variables.
+
+**Linux/macOS**
+
+```bash
+cp .env.example .env
+```
+
+**Windows Command Prompt**
+
+```cmd
+copy .env.example .env
+```
+Start the application:
+
+```bash
+npm run dev
 ```
 
 ### 3. Try the full flow
@@ -82,8 +164,6 @@ npm run seed
 ```
 
 Creates "Acme Corp" with an org admin (`admin@acme.com` / `DemoPass123!`) and 3 sample flags.
-
-
 
 **Data model / multi-tenancy.** Every `FeatureFlag` document stores an `organization` reference, and the compound index `{ organization, key }` is unique — so `dark_mode` can exist independently in two different orgs, but not twice within one. All org-admin flag routes filter `by req.user.organizationId` taken from the JWT, never from the request body/params, so an admin can't act on another org's data even by guessing an ID.
 
@@ -114,3 +194,28 @@ Be ready to name a few of these honestly — the brief says it isn't expected to
 | **Stability (edge cases, error handling)** | Centralized error handler in `app.js`; duplicate keys, invalid emails, malformed feature keys, missing/expired tokens, and cross-tenant access attempts are all explicitly handled and tested. Not handled: rate limiting, malformed ObjectId inputs beyond Mongoose's own cast errors. |
 | **Testability** | Express app is separated from server startup (`app.js` vs `server.js`) specifically so it can be tested with `supertest` without a running process. Tests use an isolated in-memory MongoDB per run — no shared state, no external DB dependency, safe to run in CI. |
 
+## Screenshots
+
+### Super Admin
+
+![Super Admin Login](screenshots/Super-admin-login.png)
+
+### Super Admin Dashboard
+
+![Super Admin Dashboard](screenshots/Super-admin-dashboard.png)
+
+### Organization Admin Login
+
+![Organization Admin Login](screenshots/Org-admin-login.png)
+
+### Create Feature Flag
+
+![Create Feature Flag](screenshots/Create-feature-flag.png)
+
+### User Application Feature Flag Enabled
+
+![User App](screenshots/User-app-enabled.png)
+
+### User Application Feature Flag Disabled
+
+![User App](screenshots/User-app-disabled.png)

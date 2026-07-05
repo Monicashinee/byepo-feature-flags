@@ -10,7 +10,6 @@ const { isValidEmail, isValidFeatureKey } = require('../utils/validators');
 const router = express.Router();
 
 // POST /api/orgadmin/signup
-// Org admin must belong to an org that a Super Admin already created.
 router.post('/signup', async (req, res) => {
   try {
     const { email, password, organizationId } = req.body;
@@ -84,8 +83,6 @@ router.post('/login', async (req, res) => {
 });
 
 // --- Feature flag CRUD — all scoped to req.user.organizationId from the JWT ---
-// This is the key tenancy guard: we never trust an org id from the request
-// body/params for these routes, only the one embedded in the admin's token.
 
 // GET /api/orgadmin/flags
 router.get('/flags', authenticate, requireRole('orgadmin'), async (req, res) => {
@@ -124,8 +121,6 @@ router.put('/flags/:id', authenticate, requireRole('orgadmin'), async (req, res)
   try {
     const { key, enabled } = req.body;
 
-    // Scope the query by organization too, not just _id — prevents an org
-    // admin from editing another org's flag by guessing/reusing an id.
     const flag = await FeatureFlag.findOne({ _id: req.params.id, organization: req.user.organizationId });
     if (!flag) {
       return res.status(404).json({ error: 'Feature flag not found' });

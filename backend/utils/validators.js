@@ -1,7 +1,6 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Feature keys are used as identifiers (e.g. in code as `isFeatureEnabled('dark_mode')`),
-// so we constrain them to a safe, predictable format rather than allowing any string.
 const FEATURE_KEY_RE = /^[a-z0-9_]+$/;
 
 function isValidEmail(email) {

@@ -1,9 +1,5 @@
 const jwt = require('jsonwebtoken');
 
-/**
- * Verifies the JWT from the Authorization header and attaches the decoded
- * payload to req.user. Does NOT check role — pair with requireRole() below.
- */
 function authenticate(req, res, next) {
   const authHeader = req.headers.authorization;
 
@@ -22,10 +18,6 @@ function authenticate(req, res, next) {
   }
 }
 
-/**
- * Restricts a route to one or more roles. Must run AFTER authenticate().
- * Usage: requireRole('superadmin') or requireRole('orgadmin', 'superadmin')
- */
 function requireRole(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {

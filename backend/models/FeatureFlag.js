@@ -22,7 +22,6 @@ const featureFlagSchema = new mongoose.Schema(
 
 // A feature key must be unique WITHIN an organization, but the same key
 // (e.g. "dark_mode") can exist independently across different orgs.
-// This compound index is the crux of the multi-tenancy data model.
 featureFlagSchema.index({ organization: 1, key: 1 }, { unique: true });
 
 module.exports = mongoose.model('FeatureFlag', featureFlagSchema);

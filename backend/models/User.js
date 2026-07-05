@@ -1,8 +1,5 @@
 const mongoose = require('mongoose');
 
-// Note: Super Admin is NOT stored here — per the assignment spec, Super Admin
-// uses static (env/config-based) credentials. This model is only for
-// Organization Admins, who need real signup/login and are tied to one org.
 const userSchema = new mongoose.Schema(
   {
     email: {

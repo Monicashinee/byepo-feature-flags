@@ -5,8 +5,6 @@ const FeatureFlag = require('../models/FeatureFlag');
 const router = express.Router();
 
 // GET /api/public/organizations
-// Lets the Org Admin signup form and the End User form show a dropdown of
-// orgs, without exposing anything sensitive (just id + name).
 router.get('/organizations', async (req, res) => {
   try {
     const orgs = await Organization.find().select('_id name').sort({ name: 1 });
@@ -30,8 +28,6 @@ router.post('/check-flag', async (req, res) => {
     const flag = await FeatureFlag.findOne({ organization: organizationId, key: featureKey.trim() });
 
     if (!flag) {
-      // Treat unknown flags as disabled rather than erroring — a feature
-      // that was never defined for this org is, practically, "off".
       return res.json({ key: featureKey.trim(), enabled: false, found: false });
     }
 

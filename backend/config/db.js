@@ -6,7 +6,6 @@ async function connectDB() {
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (err) {
     console.error('MongoDB connection failed:', err.message);
-    // Fail fast — no point running the API without a DB
     process.exit(1);
   }
 }

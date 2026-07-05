@@ -1,7 +1,3 @@
-// One-off script to seed a demo organization, an org admin account, and a
-// few feature flags — so you don't have to click through the UI every time
-// you reset your local database.
-//
 // Usage: npm run seed   (run from backend/)
 
 require('dotenv').config();
@@ -42,9 +38,17 @@ async function seed() {
   }
 
   const demoFlags = [
-    { key: 'dark_mode', enabled: true },
+    { key: 'dark_mode', enabled: true },     
     { key: 'new_checkout_flow', enabled: false },
     { key: 'beta_dashboard', enabled: true },
+    { key: 'analytics_dashboard' , enabled: true},
+    { key: 'ai_assistant' , enabled: false},
+    { key: 'advanced_search' , enabled: true},
+    { key: 'notifications' , enabled: true},
+    { key: 'voice_search' , enabled: false},
+    { key: 'wishlist' , enabled: false},
+    { key: 'export_reports' , enabled: true},
+
   ];
 
   for (const flag of demoFlags) {
